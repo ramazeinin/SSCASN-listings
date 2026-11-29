@@ -1,8 +1,8 @@
 {
-  "updated_at_utc": "2026-11-29T10:21:48.610429+00:00",
-  "updated_at_wib": "2026-11-29 17:21 WIB",
-  "is_initial_snapshot": true,
-  "previous_rows": 0,
+  "updated_at_utc": "2026-11-29T10:34:12.217514+00:00",
+  "updated_at_wib": "2026-11-29 17:34 WIB",
+  "is_initial_snapshot": false,
+  "previous_rows": 8060,
   "current_rows": 8060,
   "added_count": 0,
   "removed_count": 0,

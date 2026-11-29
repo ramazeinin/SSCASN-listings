@@ -1,58 +1,62 @@
 {
-  "updated_at_utc": "2026-11-29T10:21:48.610429+00:00",
-  "updated_at_wib": "2026-11-29 17:21 WIB",
+  "updated_at_utc": "2026-11-29T10:34:12.217514+00:00",
+  "updated_at_wib": "2026-11-29 17:34 WIB",
   "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
+  "schema_version": 2,
   "total_rows": 8060,
   "total_quota": 95543,
   "unique_instansi": 13,
-  "unique_degrees": 1351,
-  "unique_regions": 38,
+  "unique_degrees": 1348,
+  "unique_regions": 39,
+  "single_province_rows": 4652,
+  "multi_region_rows": 315,
+  "pusat_nasional_rows": 3093,
   "unique_req_templates": 90,
-  "unique_jobdescs": 701,
-  "search_index_raw_kb": 1732.6,
-  "search_index_gz_kb": 260.6,
+  "unique_jobdescs": 700,
+  "search_index_raw_kb": 1754.0,
+  "search_index_gz_kb": 262.8,
   "details_lookup_raw_kb": 712.3,
   "details_lookup_gz_kb": 167.4,
   "top_regions": [
     [
       "Pusat / Nasional",
-      3270
+      3093
     ],
     [
       "Jawa Timur",
-      446
+      501
     ],
     [
       "Sulawesi Selatan",
-      310
+      391
     ],
     [
       "Jawa Barat",
-      302
+      359
     ],
     [
       "Jawa Tengah",
-      291
-    ],
-    [
-      "Papua",
-      238
+      346
     ],
     [
       "Maluku",
-      185
+      275
     ],
     [
-      "Bali",
-      168
+      "Papua",
+      256
+    ],
+    [
+      "Sulawesi Tenggara",
+      231
     ],
     [
       "Kalimantan Tengah",
-      158
+      207
     ],
     [
       "Sumatera Utara",
-      157
+      205
     ]
   ],
   "instansi_counts": [
