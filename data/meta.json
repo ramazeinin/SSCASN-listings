@@ -1,0 +1,112 @@
+{
+  "updated_at_utc": "2026-11-29T10:21:48.610429+00:00",
+  "updated_at_wib": "2026-11-29 17:21 WIB",
+  "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
+  "total_rows": 8060,
+  "total_quota": 95543,
+  "unique_instansi": 13,
+  "unique_degrees": 1351,
+  "unique_regions": 38,
+  "unique_req_templates": 90,
+  "unique_jobdescs": 701,
+  "search_index_raw_kb": 1732.6,
+  "search_index_gz_kb": 260.6,
+  "details_lookup_raw_kb": 712.3,
+  "details_lookup_gz_kb": 167.4,
+  "top_regions": [
+    [
+      "Pusat / Nasional",
+      3270
+    ],
+    [
+      "Jawa Timur",
+      446
+    ],
+    [
+      "Sulawesi Selatan",
+      310
+    ],
+    [
+      "Jawa Barat",
+      302
+    ],
+    [
+      "Jawa Tengah",
+      291
+    ],
+    [
+      "Papua",
+      238
+    ],
+    [
+      "Maluku",
+      185
+    ],
+    [
+      "Bali",
+      168
+    ],
+    [
+      "Kalimantan Tengah",
+      158
+    ],
+    [
+      "Sumatera Utara",
+      157
+    ]
+  ],
+  "instansi_counts": [
+    [
+      "Kementerian Kehutanan",
+      3782
+    ],
+    [
+      "Kementerian Sosial",
+      2012
+    ],
+    [
+      "Kepolisian Negara",
+      633
+    ],
+    [
+      "Kementerian Kelautan dan Perikanan",
+      606
+    ],
+    [
+      "Badan Gizi Nasional",
+      552
+    ],
+    [
+      "Kementerian Koperasi",
+      274
+    ],
+    [
+      "Kementerian Hukum",
+      53
+    ],
+    [
+      "Badan Pemeriksa Keuangan",
+      51
+    ],
+    [
+      "Kejaksaan Republik Indonesia",
+      30
+    ],
+    [
+      "Badan Pengawasan Keuangan dan Pembangunan",
+      27
+    ],
+    [
+      "Mahkamah Agung RI",
+      22
+    ],
+    [
+      "Kementerian Hak Asasi Manusia",
+      16
+    ],
+    [
+      "Badan Siber dan Sandi Negara",
+      2
+    ]
+  ]
+}
