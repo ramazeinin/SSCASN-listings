@@ -1,16 +1,19 @@
-name: SSCASN Daily Scrape Test
+name: SSCASN Daily Sync (wreq-python)
 
 on:
-  # Run manually from the GitHub Actions tab anytime to test
+  # Run manually anytime from the Actions tab
   workflow_dispatch:
   # Daily at 02:00 WIB (19:00 UTC)
   schedule:
     - cron: "0 19 * * *"
 
+permissions:
+  contents: write
+
 jobs:
-  scrape:
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -21,20 +24,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Playwright and Chromium
+      - name: Install wreq-python
         run: |
           python -m pip install --upgrade pip
-          pip install playwright
-          playwright install --with-deps chromium
+          pip install wreq
 
-      - name: Run headless Playwright scraper
-        id: run_scraper
-        run: python scrape_sscasn.py
+      - name: Fetch API & build normalized data bundle
+        run: python sync_and_build.py
+
+      - name: Commit updated data bundle (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes detected today."
+          else
+            git commit -m "chore(data): daily SSCASN sync ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
 
       - name: Print debug_log.txt to Job Summary
         if: always()
         run: |
-          echo "### SSCASN Scrape Debug Log" >> "$GITHUB_STEP_SUMMARY"
+          echo "### SSCASN Daily Sync Log" >> "$GITHUB_STEP_SUMMARY"
           echo '```text' >> "$GITHUB_STEP_SUMMARY"
           if [ -f debug_log.txt ]; then
             cat debug_log.txt >> "$GITHUB_STEP_SUMMARY"
@@ -43,14 +56,11 @@ jobs:
           fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload debug artifacts (log, screenshot, JSON)
+      - name: Upload debug log artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sscasn-debug-bundle
+          name: sscasn-sync-log
           retention-days: 7
-          path: |
-            debug_log.txt
-            debug_screenshot.png
-            sscasn_formasi_latest.json
+          path: debug_log.txt
           if-no-files-found: warn
