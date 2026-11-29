@@ -3,8 +3,9 @@ SSCASN 2026 Daily Sync & ETL Builder (wreq-python + Normalization + Diff Engine)
 
 Fetches https://api-rekrutmen.bkn.go.id/portal/api/spf directly using wreq-python
 with Chrome TLS/HTTP2 emulation, validates against a 50% row-count circuit breaker,
-normalizes Indonesian regions & degrees, deduplicates requirement/jobdesc templates,
-and writes compact static JSON bundles into ./data/ ready for Cloudflare Pages.
+normalizes Indonesian regions (supporting multi-province/island units) & degrees
+(parenthesis-aware splitting), deduplicates requirement/jobdesc templates, and
+writes compact static JSON bundles into ./data/ ready for Cloudflare Pages.
 
 Usage:
   # Production / GitHub Actions (fetches live BKN API via wreq-python):
@@ -45,7 +46,7 @@ MIN_RATIO_VS_PREVIOUS = 0.50
 
 WIB = timezone(timedelta(hours=7))
 
-# Ordered province / major-city / Polda keyword matcher for Indonesian lokasi_formasi
+# All 38 Indonesian provinces with major cities, regencies, and Polda keywords
 PROVINCE_PATTERNS: list[tuple[str, list[str]]] = [
     ("Aceh", ["aceh", "banda aceh", "sabang", "lhokseumawe", "langsa", "subulussalam"]),
     ("Sumatera Utara", ["sumatera utara", "sumut", "medan", "binjai", "pematangsiantar", "tebing tinggi", "tanjungbalai", "sibolga", "padangsidimpuan", "gunungsitoli", "deli serdang", "karo", "langkat", "asahan", "simalungun", "nias", "tapanuli", "mandailing"]),
@@ -54,14 +55,14 @@ PROVINCE_PATTERNS: list[tuple[str, list[str]]] = [
     ("Kepulauan Riau", ["kepulauan riau", "kepri", "batam", "tanjungpinang", "tanjung pinang", "bintan", "karimun", "natuna", "lingga", "anambas"]),
     ("Jambi", ["jambi", "sungai penuh", "batanghari", "bungo", "kerinci", "merangin", "muaro jambi", "sarolangun", "tanjung jabung", "tebo"]),
     ("Sumatera Selatan", ["sumatera selatan", "sumsel", "palembang", "lubuklinggau", "pagar alam", "prabumulih", "banyuasin", "lahat", "muara enim", "musi", "ogan"]),
-    ("Bangka Belitung", ["bangka", "belitung", "pangkalpinang", "pangkal pinang"]),
+    ("Bangka Belitung", ["bangka belitung", "bangka", "belitung", "pangkalpinang", "pangkal pinang"]),
     ("Bengkulu", ["bengkulu", "kaur", "kepahiang", "lebong", "mukomuko", "rejang lebong", "seluma"]),
     ("Lampung", ["lampung", "bandar lampung", "metro", "mesuji", "pesawaran", "pringsewu", "tanggamus", "tulang bawang", "way kanan"]),
     ("DKI Jakarta", ["dki jakarta", "jakarta", "kepulauan seribu", "metro jaya"]),
     ("Banten", ["banten", "serang", "cilegon", "tangerang", "lebak", "pandeglang"]),
     ("Jawa Barat", ["jawa barat", "jabar", "bandung", "bekasi", "bogor", "depok", "cimahi", "cirebon", "sukabumi", "tasikmalaya", "banjar", "cianjur", "garut", "indramayu", "karawang", "kuningan", "majalengka", "pangandaran", "purwakarta", "subang", "sumedang", "ciamis"]),
     ("Jawa Tengah", ["jawa tengah", "jateng", "semarang", "surakarta", "solo", "salatiga", "magelang", "pekalongan", "tegal", "banyumas", "batang", "blora", "boyolali", "brebes", "cilacap", "demak", "grobogan", "jepara", "karanganyar", "kebumen", "kendal", "klaten", "kudus", "pati", "pemalang", "purbalingga", "purworejo", "rembang", "sragen", "sukoharjo", "temanggung", "wonogiri", "wonosobo", "banjarnegara"]),
-    ("DI Yogyakarta", ["yogyakarta", "jogja", "diy", "bantul", "gunungkidul", "kulon progo", "sleman"]),
+    ("DI Yogyakarta", ["di yogyakarta", "yogyakarta", "jogja", "diy", "bantul", "gunungkidul", "kulon progo", "sleman"]),
     ("Jawa Timur", ["jawa timur", "jatim", "surabaya", "malang", "batu", "blitar", "kediri", "madiun", "mojokerto", "pasuruan", "probolinggo", "bangkalan", "banyuwangi", "bojonegoro", "bondowoso", "gresik", "jember", "jombang", "lamongan", "lumajang", "magetan", "nganjuk", "ngawi", "pacitan", "pamekasan", "ponorogo", "sampang", "sidoarjo", "situbondo", "sumenep", "trenggalek", "tuban", "tulungagung"]),
     ("Bali", ["bali", "denpasar", "badung", "bangli", "buleleng", "gianyar", "jembrana", "karangasem", "klungkung", "tabanan"]),
     ("Nusa Tenggara Barat", ["nusa tenggara barat", "ntb", "mataram", "bima", "dompu", "lombok", "sumbawa"]),
@@ -79,11 +80,59 @@ PROVINCE_PATTERNS: list[tuple[str, list[str]]] = [
     ("Sulawesi Tenggara", ["sulawesi tenggara", "sultra", "kendari", "baubau", "bau-bau", "bombana", "buton", "kolaka", "konawe", "muna", "wakatobi"]),
     ("Maluku", ["maluku", "ambon", "tual", "buru", "aru", "seram", "tanimbar"]),
     ("Maluku Utara", ["maluku utara", "malut", "ternate", "tidore", "halmahera", "morotai", "sula", "taliabu"]),
-    ("Papua", ["papua", "jayapura", "biak", "keerom", "mamberamo", "sarmi", "supiori", "waropen", "yapen"]),
-    ("Papua Barat", ["papua barat", "manokwari", "fakfak", "kaimana", "bintuni", "wondama", "sorong", "raja ampat", "maybrat", "tambrauw"]),
+    ("Papua Barat Daya", ["papua barat daya", "sorong", "raja ampat", "maybrat", "tambrauw"]),
+    ("Papua Barat", ["papua barat", "manokwari", "fakfak", "kaimana", "bintuni", "wondama"]),
     ("Papua Tengah", ["papua tengah", "nabire", "mimika", "timika", "deiyai", "dogiyai", "intan jaya", "paniai", "puncak"]),
     ("Papua Pegunungan", ["papua pegunungan", "jayawijaya", "wamena", "lanny jaya", "nduga", "tolikara", "yahukimo", "yalimo"]),
     ("Papua Selatan", ["papua selatan", "merauke", "asmat", "boven digoel", "mappi"]),
+    ("Papua", ["papua", "jayapura", "biak", "keerom", "mamberamo", "sarmi", "supiori", "waropen", "yapen"]),
+]
+
+# Macro island/regional groups for multi-province units (e.g. Kemenhut Wilayah / BPK Regional)
+MACRO_REGION_GROUPS: dict[str, list[str]] = {
+    "sumatera": [
+        "Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Kepulauan Riau",
+        "Jambi", "Sumatera Selatan", "Bangka Belitung", "Bengkulu", "Lampung",
+    ],
+    "jawa": [
+        "DKI Jakarta", "Banten", "Jawa Barat", "Jawa Tengah", "DI Yogyakarta", "Jawa Timur",
+    ],
+    "bali": ["Bali"],
+    "nusa tenggara": ["Nusa Tenggara Barat", "Nusa Tenggara Timur"],
+    "kalimantan": [
+        "Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan",
+        "Kalimantan Timur", "Kalimantan Utara",
+    ],
+    "sulawesi": [
+        "Sulawesi Utara", "Gorontalo", "Sulawesi Tengah",
+        "Sulawesi Barat", "Sulawesi Selatan", "Sulawesi Tenggara",
+    ],
+    "maluku": ["Maluku", "Maluku Utara"],
+    "papua": [
+        "Papua", "Papua Barat", "Papua Barat Daya",
+        "Papua Tengah", "Papua Pegunungan", "Papua Selatan",
+    ],
+}
+
+# Precompile province regexes longest-keyword-first so "papua barat daya" beats "papua barat" beats "papua"
+_COMPILED_PROVINCE_RULES: list[tuple[str, re.Pattern[str]]] = []
+for _prov, _kws in PROVINCE_PATTERNS:
+    for _kw in _kws:
+        _COMPILED_PROVINCE_RULES.append(
+            (_prov, re.compile(rf"(?<![a-z]){re.escape(_kw)}(?![a-z])"))
+        )
+_COMPILED_PROVINCE_RULES.sort(key=lambda item: -len(item[1].pattern))
+
+_MACRO_HEADER_RE = re.compile(r"\b(?:wilayah|regional)\b", re.IGNORECASE)
+_MACRO_TOKEN_RES: list[tuple[str, re.Pattern[str]]] = [
+    (
+        name,
+        re.compile(
+            rf"(?<![a-z]){re.escape(name)}(?![a-z])(?!\s+(?:utara|selatan|barat|timur|tengah|pegunungan))",
+            re.IGNORECASE,
+        ),
+    )
+    for name in sorted(MACRO_REGION_GROUPS.keys(), key=len, reverse=True)
 ]
 
 
@@ -110,7 +159,6 @@ def unwrap_records(payload: Any, logger: DebugLogger) -> list[dict]:
 
     if isinstance(payload, dict):
         logger.log(f"API response top-level keys: {list(payload.keys())}")
-        # Check common wrapper keys first
         for key in ("data", "items", "result", "results", "formasi"):
             val = payload.get(key)
             if isinstance(val, list) and len(val) > 0:
@@ -121,7 +169,6 @@ def unwrap_records(payload: Any, logger: DebugLogger) -> list[dict]:
                     if isinstance(subv, list) and len(subv) > 0:
                         logger.log(f"Unwrapped list from payload['{key}']['{subk}'] ({len(subv)} items).")
                         return subv
-        # Fallback: pick the largest list of dicts anywhere at top level
         lists = [(k, v) for k, v in payload.items() if isinstance(v, list) and v and isinstance(v[0], dict)]
         if lists:
             k, v = max(lists, key=lambda kv: len(kv[1]))
@@ -133,10 +180,8 @@ def unwrap_records(payload: Any, logger: DebugLogger) -> list[dict]:
 
 async def fetch_via_wreq(logger: DebugLogger) -> list[dict]:
     """Fetch SSCASN formation JSON directly using wreq-python with browser TLS emulation."""
-    import wreq
     from wreq import Client, Emulation
 
-    # Pick the newest available Chrome emulation profile cleanly across wreq versions
     emulation = None
     for name in ("Chrome134", "Chrome133", "Chrome131", "Chrome130", "Chrome128", "Chrome126"):
         if hasattr(Emulation, name):
@@ -181,20 +226,53 @@ async def fetch_via_wreq(logger: DebugLogger) -> list[dict]:
     raise RuntimeError(f"All wreq-python attempts failed: {last_err}")
 
 
-def detect_region(lokasi: str) -> str:
-    """Map raw lokasi_formasi strings to a clean Indonesian province or Pusat / Nasional."""
+def clean_text(val: Any) -> str:
+    """Normalize whitespace (tabs, repeated spaces, leading/trailing spaces)."""
+    if val is None:
+        return ""
+    s = str(val).replace("\r\n", "\n").replace("\r", "\n")
+    s = re.sub(r"\t+", " — ", s)
+    s = re.sub(r"[ ]{2,}", " ", s)
+    return s.strip()
+
+
+def detect_regions(lokasi: str) -> list[str]:
+    """
+    Map raw lokasi_formasi strings to one or more Indonesian provinces, or ['Pusat / Nasional'].
+
+    Handles multi-province / island-level units (e.g. Kemenhut 'Wilayah Jawa, Bali, dan Nusa Tenggara',
+    'Wilayah Maluku dan Papua', 'Wilayah Kalimantan', or BPK 'Regional Jawa') by expanding them to
+    every province they cover instead of collapsing them into a single province.
+    """
     if not lokasi:
-        return "Pusat / Nasional"
-    low = f" {lokasi.lower()} "
-    # Check specific multi-word provinces first (Papua Barat/Tengah/etc. before Papua)
-    for prov, keywords in sorted(
-        PROVINCE_PATTERNS,
-        key=lambda item: -max(len(k) for k in item[1]),
-    ):
-        for kw in keywords:
-            if re.search(rf"(?<![a-z]){re.escape(kw)}(?![a-z])", low):
-                return prov
-    return "Pusat / Nasional"
+        return ["Pusat / Nasional"]
+
+    # 1. Check macro island/regional phrases first (e.g. "Wilayah Maluku dan Papua", "Regional Jawa")
+    macro_matches: list[str] = []
+    for seg in lokasi.split("|"):
+        seg_clean = seg.strip()
+        if not _MACRO_HEADER_RE.search(seg_clean):
+            continue
+        seg_low = f" {seg_clean.lower()} "
+        for macro_name, pattern in _MACRO_TOKEN_RES:
+            if pattern.search(seg_low):
+                for prov in MACRO_REGION_GROUPS[macro_name]:
+                    if prov not in macro_matches:
+                        macro_matches.append(prov)
+    if macro_matches:
+        return macro_matches
+
+    # 2. Otherwise match specific province / city / regency keywords, masking matched spans
+    #    so longer names ("papua barat", "jawa timur", "sumatera utara") aren't re-matched by shorter roots.
+    masked = f" {lokasi.lower()} "
+    matched: list[str] = []
+    for prov, pattern in _COMPILED_PROVINCE_RULES:
+        if pattern.search(masked):
+            if prov not in matched:
+                matched.append(prov)
+            masked = pattern.sub(" ", masked)
+
+    return matched if matched else ["Pusat / Nasional"]
 
 
 def clean_unit_display(lokasi: str) -> str:
@@ -208,9 +286,34 @@ def clean_unit_display(lokasi: str) -> str:
 
 
 def parse_degrees(nama_pendidikan: Any) -> list[str]:
+    """
+    Split nama_pendidikan on '|' or '/' ONLY outside parentheses so majors like
+    'S-1 SYAR’IYAH (AHWAL SYAKHSIYAH / JINAYAH / SIYASAH SYAR’IYAH / MUAMALAH)'
+    remain intact instead of breaking into unbalanced fragments.
+    """
     if not nama_pendidikan:
         return []
-    parts = [p.strip() for p in re.split(r"\s*\|\s*|\s*/\s*", str(nama_pendidikan)) if p.strip()]
+    text = str(nama_pendidikan)
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            buf.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif ch in ("|", "/") and depth == 0:
+            token = re.sub(r"\s+", " ", "".join(buf)).strip()
+            if token:
+                parts.append(token)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = re.sub(r"\s+", " ", "".join(buf)).strip()
+    if tail:
+        parts.append(tail)
     # Deduplicate while preserving order
     return list(dict.fromkeys(parts))
 
@@ -234,7 +337,7 @@ def load_previous_snapshot() -> tuple[int, dict[str, dict]]:
             jabs = dicts.get("jab", [])
             loks = dicts.get("lok", [])
             for row in idx.get("rows", []):
-                # Schema: [id, ev, inst, jp, jf, jab, grp, reg, lok, unit, jumlah, sal_min, sal_max, u_min, u_max, dis, str, elig_mode, maj_ids]
+                # Schema: [id, ev, inst, jp, jf, jab, grp, reg_ids, lok, unit, jumlah, ...]
                 prev_map[row[0]] = {
                     "instansi": insts[row[2]] if row[2] < len(insts) else "",
                     "nama_jabatan": jabs[row[5]] if row[5] < len(jabs) else "",
@@ -269,14 +372,14 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
 
     parsed_rows = []
     for r in records:
-        ev = r.get("nama_event") or ""
-        inst = r.get("instansi") or ""
-        jp = r.get("jenis_pengadaan") or ""
-        jf = r.get("jenis_formasi") or ""
-        jab = r.get("nama_jabatan") or ""
-        grp = r.get("group_pendidikan") or ""
-        lok = r.get("lokasi_formasi") or ""
-        reg = detect_region(lok)
+        ev = clean_text(r.get("nama_event"))
+        inst = clean_text(r.get("instansi"))
+        jp = clean_text(r.get("jenis_pengadaan"))
+        jf = clean_text(r.get("jenis_formasi"))
+        jab = clean_text(r.get("nama_jabatan"))
+        grp = clean_text(r.get("group_pendidikan"))
+        lok = clean_text(r.get("lokasi_formasi"))
+        regs = detect_regions(lok)
         unit = clean_unit_display(lok)
         majors = parse_degrees(r.get("nama_pendidikan"))
         elig_mode = 0 if majors else 1  # 0 = degree-gated, 1 = subject/linearitas (e.g. PPPK Guru)
@@ -287,12 +390,12 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
         jf_set.add(jf)
         jab_set.add(jab)
         grp_set.add(grp)
-        reg_set.add(reg)
+        reg_set.update(regs)
         lok_set.add(lok)
         unit_set.add(unit)
         maj_set.update(majors)
 
-        parsed_rows.append((r, ev, inst, jp, jf, jab, grp, reg, lok, unit, majors, elig_mode))
+        parsed_rows.append((r, ev, inst, jp, jf, jab, grp, regs, lok, unit, majors, elig_mode))
 
     def to_dict_table(s: set[str]) -> tuple[list[str], dict[str, int]]:
         arr = sorted(s)
@@ -321,8 +424,11 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
     total_quota = 0
     region_counts: Counter[str] = Counter()
     inst_counts: Counter[str] = Counter()
+    single_prov_rows = 0
+    multi_reg_rows = 0
+    pusat_rows = 0
 
-    for r, ev, inst, jp, jf, jab, grp, reg, lok, unit, majors, elig_mode in parsed_rows:
+    for r, ev, inst, jp, jf, jab, grp, regs, lok, unit, majors, elig_mode in parsed_rows:
         rid = str(r.get("id") or "")
         jumlah = int(r.get("jumlah") or 0)
         sal_min = int(r.get("penghasilan_min") or 0)
@@ -337,6 +443,7 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
         else:
             dis_flag = 0
         str_flag = 1 if str(r.get("is_butuh_str")) == "1" else 0
+        reg_ids = [reg_map[rg] for rg in regs]
         maj_ids = [maj_map[m] for m in majors]
 
         compact_rows.append([
@@ -347,7 +454,7 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
             jf_map[jf],
             jab_map[jab],
             grp_map[grp],
-            reg_map[reg],
+            reg_ids,
             lok_map[lok],
             unit_map[unit],
             jumlah,
@@ -367,7 +474,7 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
             req_map[req_key] = len(req_list)
             req_list.append(req_val)
 
-        jd_val = r.get("jobdesc") or ""
+        jd_val = clean_text(r.get("jobdesc"))
         if jd_val not in jd_map:
             jd_map[jd_val] = len(jd_list)
             jd_list.append(jd_val)
@@ -380,7 +487,14 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
             "jumlah": jumlah,
         }
         total_quota += jumlah
-        region_counts[reg] += 1
+        for rg in regs:
+            region_counts[rg] += 1
+        if regs == ["Pusat / Nasional"]:
+            pusat_rows += 1
+        elif len(regs) == 1:
+            single_prov_rows += 1
+        else:
+            multi_reg_rows += 1
         inst_counts[inst] += 1
 
     now_utc = datetime.now(timezone.utc)
@@ -423,7 +537,7 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
     }
 
     search_index_obj = {
-        "version": 1,
+        "version": 2,
         "updated_at_wib": now_wib.strftime("%Y-%m-%d %H:%M WIB"),
         "fields": [
             "id", "ev", "inst", "jp", "jf", "jab", "grp", "reg", "lok", "unit",
@@ -468,11 +582,15 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
         "updated_at_utc": now_utc.isoformat(),
         "updated_at_wib": now_wib.strftime("%Y-%m-%d %H:%M WIB"),
         "source": source_label,
+        "schema_version": 2,
         "total_rows": new_count,
         "total_quota": total_quota,
         "unique_instansi": len(inst_list),
         "unique_degrees": len(maj_list),
         "unique_regions": len(reg_list),
+        "single_province_rows": single_prov_rows,
+        "multi_region_rows": multi_reg_rows,
+        "pusat_nasional_rows": pusat_rows,
         "unique_req_templates": len(req_list),
         "unique_jobdescs": len(jd_list),
         "search_index_raw_kb": round(len(idx_bytes) / 1024, 1),
@@ -484,10 +602,9 @@ def build_artifacts(records: list[dict], source_label: str, logger: DebugLogger)
     }
     META_PATH.write_text(json.dumps(meta_obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    mapped_regional = sum(c for r_name, c in region_counts.items() if r_name != "Pusat / Nasional")
     logger.log(
-        f"ETL COMPLETE: {new_count} rows | quota={total_quota} | "
-        f"regions={len(reg_list)} ({mapped_regional} regional, {region_counts['Pusat / Nasional']} Pusat/Nasional)"
+        f"ETL COMPLETE: {new_count} rows | quota={total_quota} | regions={len(reg_list)} "
+        f"({single_prov_rows} single-province, {multi_reg_rows} multi-region, {pusat_rows} Pusat/Nasional)"
     )
     logger.log(
         f"Bundle sizes: search_index={len(idx_bytes)/1024:.1f} KB ({idx_gz_kb:.1f} KB gz) | "
