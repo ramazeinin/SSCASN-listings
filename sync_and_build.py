@@ -159,7 +159,7 @@ async def fetch_via_wreq(logger: DebugLogger) -> list[dict]:
             logger.log(f"Attempt #{attempt}: GET {API_URL}")
             resp = await client.get(API_URL, headers=headers)
             status = resp.status
-            body = await resp.bytes()
+            body = bytes(await resp.bytes())
             elapsed = round(time.time() - t0, 2)
             logger.log(
                 f"Response: status={status}, size={len(body)/1024:.1f} KB, elapsed={elapsed}s"
