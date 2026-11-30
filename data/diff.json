@@ -1,12 +1,363 @@
 {
-  "updated_at_utc": "2026-11-29T13:47:33.952157+00:00",
-  "updated_at_wib": "2026-11-29 20:47 WIB",
+  "updated_at_utc": "2026-11-30T03:10:39.482911+00:00",
+  "updated_at_wib": "2026-11-30 10:10 WIB",
   "is_initial_snapshot": false,
   "previous_rows": 8060,
-  "current_rows": 8060,
-  "added_count": 0,
+  "current_rows": 8415,
+  "added_count": 355,
   "removed_count": 0,
   "quota_changed_count": 0,
-  "added_sample": [],
+  "added_sample": [
+    {
+      "id": "002a85ec-945a-4964-b6dc-6d72397e3605",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Lampung",
+      "jumlah": 1
+    },
+    {
+      "id": "038e385b-bfa5-4342-bfa2-8481a48e0920",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Widyaiswara Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana | UPT. Balai Diklat Kependudukan, dan KB Ambarawa",
+      "jumlah": 1
+    },
+    {
+      "id": "06722c99-6c19-48ad-b4f8-8e96d2a4812a",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
+      "jumlah": 15
+    },
+    {
+      "id": "06c587a1-f125-4c0c-8e57-aa58a8813aff",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "jumlah": 24
+    },
+    {
+      "id": "06e31130-a846-4108-81bb-841a5e5c928d",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "jumlah": 64
+    },
+    {
+      "id": "0777aba1-998e-4514-af8f-a8344e8f7198",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Pranata Komputer Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Selatan",
+      "jumlah": 1
+    },
+    {
+      "id": "0909b0e3-7fe8-46d8-8424-2c5a50a8e917",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
+      "jumlah": 6
+    },
+    {
+      "id": "09bd78ac-8e72-425c-b13e-6ac4fe556bf0",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Riau",
+      "jumlah": 1
+    },
+    {
+      "id": "09e56839-b395-478d-a60f-519c63a34a75",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
+      "jumlah": 1
+    },
+    {
+      "id": "0a41fc32-8def-473e-ac2b-d118b5d94f8b",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
+      "jumlah": 1
+    },
+    {
+      "id": "0a71c781-676f-498c-a2bb-f2e12c3e2e7d",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
+      "jumlah": 1
+    },
+    {
+      "id": "0b0d5804-616a-4c2e-aa51-ba6b0544921d",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
+      "jumlah": 7
+    },
+    {
+      "id": "0b15c35d-316b-469e-9b95-d10a0243a12e",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Bengkulu",
+      "jumlah": 1
+    },
+    {
+      "id": "0b996b2f-87d6-487f-afb0-21629a0e3ba2",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Gorontalo",
+      "jumlah": 1
+    },
+    {
+      "id": "0bda0438-59ac-46df-a0d2-558902b191b8",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tenggara",
+      "jumlah": 1
+    },
+    {
+      "id": "0c3b0d0b-5343-4c06-bbf9-87cd6806466c",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Widyaiswara Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana | UPT. Balai Diklat Kependudukan dan KB Bogor",
+      "jumlah": 1
+    },
+    {
+      "id": "0dbe2b77-4a5d-4506-a678-702c22c265bb",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kalimantan Timur",
+      "jumlah": 20
+    },
+    {
+      "id": "0dc13c54-7390-49bd-9080-23551d52a146",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
+      "jumlah": 2
+    },
+    {
+      "id": "1089f3f4-b914-4bbe-af35-b6a134809a22",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Arsiparis Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sumatera Utara | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "12ccce68-11d7-4a6c-a899-883475c8ea01",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Tengah",
+      "jumlah": 2
+    },
+    {
+      "id": "1344e208-fc73-463f-96fb-408967c481f0",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "jumlah": 4
+    },
+    {
+      "id": "13b622a2-ca8a-4493-b3d1-e270d6f4be8b",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Riau",
+      "jumlah": 1
+    },
+    {
+      "id": "13f8c24c-51d5-4ae9-b469-5d7a679b53cb",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Timur",
+      "jumlah": 17
+    },
+    {
+      "id": "175e8322-8984-4ccc-acc2-46faf032c92a",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua Barat",
+      "jumlah": 2
+    },
+    {
+      "id": "17669ccf-454b-4c78-8b1a-2bb1273a58f5",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
+      "jumlah": 4
+    },
+    {
+      "id": "178b0165-86a4-4c6d-97b0-804850c47e1f",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
+      "jumlah": 1
+    },
+    {
+      "id": "199e0107-5afd-48ea-86ef-b76cc7554950",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Pranata Sumber Daya Manusia Aparatur Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "1c021c79-3a44-4fcb-869f-f2b63b665bb8",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Deputi Bidang Penggerakan dan Peran Serta Masyarakat | Direktorat Bina Institusi Masyarakat Pedesaan/Perkotaan",
+      "jumlah": 1
+    },
+    {
+      "id": "1c2e66e1-457d-4bb9-b9a5-6ce1609759a3",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Deputi Bidang Penggerakan dan Peran Serta Masyarakat | Direktorat Bina Institusi Masyarakat Pedesaan/Perkotaan",
+      "jumlah": 1
+    },
+    {
+      "id": "1edb0212-fb54-47b0-bcfa-b20aaab46321",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Bangka Belitung",
+      "jumlah": 1
+    },
+    {
+      "id": "1fbc5e5a-429e-4535-bc4b-188280c43e17",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tengah",
+      "jumlah": 6
+    },
+    {
+      "id": "22a4f3b8-df55-4022-ab56-1adf73071ea8",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Arsiparis Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "248bc05e-4ca9-42d2-b01f-1e3746014e3a",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
+      "jumlah": 57
+    },
+    {
+      "id": "249935f1-816c-4972-8edb-667775a62e76",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kalimantan Barat",
+      "jumlah": 46
+    },
+    {
+      "id": "25368128-2ade-4cea-bd1c-db71ea7041c8",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku",
+      "jumlah": 1
+    },
+    {
+      "id": "26977551-18a0-44ca-9e0d-d86b371d2e46",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Pranata Sumber Daya Manusia Aparatur Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "26fa42ba-b71c-4a00-af77-ff21767d31c7",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat",
+      "jumlah": 1
+    },
+    {
+      "id": "272a80e8-75bc-40fd-9321-5309bd04b91b",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat",
+      "jumlah": 1
+    },
+    {
+      "id": "28317df5-2b1a-4f3b-8f22-77903992cda6",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
+      "jumlah": 10
+    },
+    {
+      "id": "28744cfb-88e9-435d-b05e-386cfa9c4c81",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Arsiparis Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tenggara | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "28a0249e-e517-4025-be28-94243257c965",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
+      "jumlah": 1
+    },
+    {
+      "id": "2947f9e8-138f-4f91-abb5-aa6ab6a33769",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Timur | Sekretariat",
+      "jumlah": 1
+    },
+    {
+      "id": "29fe6e64-e0f3-4892-864b-3f114a040e34",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara",
+      "jumlah": 31
+    },
+    {
+      "id": "2b3c9d6d-4c8a-4e44-baeb-5235018f125f",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Gorontalo",
+      "jumlah": 1
+    },
+    {
+      "id": "2ba11254-8551-41c0-a8ae-441a0a48bb3a",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
+      "jumlah": 1
+    },
+    {
+      "id": "3411bee2-6876-4b12-ab9c-a48e0f66cb35",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Riau",
+      "jumlah": 1
+    },
+    {
+      "id": "347ede7d-d617-4527-a5b6-5b88ef3a56e2",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara",
+      "jumlah": 1
+    },
+    {
+      "id": "34c3c5f7-81c7-4bef-8422-7668c59bb4b3",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tengah",
+      "jumlah": 7
+    },
+    {
+      "id": "366a3a7e-7ae7-488a-96ba-661bba15f173",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Barat",
+      "jumlah": 1
+    },
+    {
+      "id": "370f1c6c-6cb0-424c-b00e-4b3e4b10ce05",
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
+      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "jumlah": 1
+    }
+  ],
   "quota_changed_sample": []
 }

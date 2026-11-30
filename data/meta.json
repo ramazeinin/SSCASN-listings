@@ -1,62 +1,62 @@
 {
-  "updated_at_utc": "2026-11-29T13:47:33.952157+00:00",
-  "updated_at_wib": "2026-11-29 20:47 WIB",
+  "updated_at_utc": "2026-11-30T03:10:39.482911+00:00",
+  "updated_at_wib": "2026-11-30 10:10 WIB",
   "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
   "schema_version": 2,
-  "total_rows": 8060,
-  "total_quota": 95543,
-  "unique_instansi": 13,
-  "unique_degrees": 1348,
+  "total_rows": 8415,
+  "total_quota": 98792,
+  "unique_instansi": 16,
+  "unique_degrees": 1549,
   "unique_regions": 39,
-  "single_province_rows": 4652,
+  "single_province_rows": 4814,
   "multi_region_rows": 315,
-  "pusat_nasional_rows": 3093,
-  "unique_req_templates": 90,
-  "unique_jobdescs": 700,
-  "search_index_raw_kb": 1754.0,
-  "search_index_gz_kb": 262.8,
-  "details_lookup_raw_kb": 712.3,
-  "details_lookup_gz_kb": 167.4,
+  "pusat_nasional_rows": 3286,
+  "unique_req_templates": 119,
+  "unique_jobdescs": 734,
+  "search_index_raw_kb": 1862.5,
+  "search_index_gz_kb": 278.1,
+  "details_lookup_raw_kb": 790.0,
+  "details_lookup_gz_kb": 179.0,
   "top_regions": [
     [
       "Pusat / Nasional",
-      3093
+      3286
     ],
     [
       "Jawa Timur",
-      501
+      512
     ],
     [
       "Sulawesi Selatan",
-      391
+      395
     ],
     [
       "Jawa Barat",
-      359
+      364
     ],
     [
       "Jawa Tengah",
-      346
+      357
     ],
     [
       "Maluku",
-      275
+      279
     ],
     [
       "Papua",
-      256
+      262
     ],
     [
       "Sulawesi Tenggara",
-      231
-    ],
-    [
-      "Kalimantan Tengah",
-      207
+      237
     ],
     [
       "Sumatera Utara",
-      205
+      213
+    ],
+    [
+      "Kalimantan Tengah",
+      211
     ]
   ],
   "instansi_counts": [
@@ -85,6 +85,14 @@
       274
     ],
     [
+      "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      173
+    ],
+    [
+      "Kementerian Keuangan",
+      158
+    ],
+    [
       "Kementerian Hukum",
       53
     ],
@@ -99,6 +107,10 @@
     [
       "Badan Pengawasan Keuangan dan Pembangunan",
       27
+    ],
+    [
+      "Kementerian Luar Negeri",
+      24
     ],
     [
       "Mahkamah Agung RI",
