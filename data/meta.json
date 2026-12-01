@@ -1,72 +1,84 @@
 {
-  "updated_at_utc": "2026-11-30T03:10:39.482911+00:00",
-  "updated_at_wib": "2026-11-30 10:10 WIB",
+  "updated_at_utc": "2026-11-30T23:34:01.350408+00:00",
+  "updated_at_wib": "2026-12-01 06:34 WIB",
   "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
   "schema_version": 2,
-  "total_rows": 8415,
-  "total_quota": 98792,
-  "unique_instansi": 16,
-  "unique_degrees": 1549,
+  "total_rows": 22212,
+  "total_quota": 137822,
+  "unique_instansi": 22,
+  "unique_degrees": 2780,
   "unique_regions": 39,
-  "single_province_rows": 4814,
-  "multi_region_rows": 315,
-  "pusat_nasional_rows": 3286,
-  "unique_req_templates": 119,
-  "unique_jobdescs": 734,
-  "search_index_raw_kb": 1862.5,
-  "search_index_gz_kb": 278.1,
-  "details_lookup_raw_kb": 790.0,
-  "details_lookup_gz_kb": 179.0,
+  "single_province_rows": 16461,
+  "multi_region_rows": 802,
+  "pusat_nasional_rows": 4949,
+  "unique_req_templates": 122,
+  "unique_jobdescs": 909,
+  "search_index_raw_kb": 5387.1,
+  "search_index_gz_kb": 867.7,
+  "details_lookup_raw_kb": 1488.7,
+  "details_lookup_gz_kb": 488.5,
   "top_regions": [
     [
       "Pusat / Nasional",
-      3286
-    ],
-    [
-      "Jawa Timur",
-      512
-    ],
-    [
-      "Sulawesi Selatan",
-      395
+      4949
     ],
     [
       "Jawa Barat",
-      364
+      1820
+    ],
+    [
+      "Jawa Timur",
+      1402
     ],
     [
       "Jawa Tengah",
-      357
+      1112
+    ],
+    [
+      "Sulawesi Selatan",
+      932
+    ],
+    [
+      "Nusa Tenggara Timur",
+      882
     ],
     [
       "Maluku",
-      279
+      815
     ],
     [
       "Papua",
-      262
-    ],
-    [
-      "Sulawesi Tenggara",
-      237
+      750
     ],
     [
       "Sumatera Utara",
-      213
+      653
     ],
     [
-      "Kalimantan Tengah",
-      211
+      "Sumatera Selatan",
+      621
     ]
   ],
   "instansi_counts": [
+    [
+      "Kementerian Kesehatan",
+      9922
+    ],
     [
       "Kementerian Kehutanan",
       3782
     ],
     [
+      "Kementerian Agama",
+      2319
+    ],
+    [
       "Kementerian Sosial",
       2012
+    ],
+    [
+      "Kementerian Pertanian",
+      1013
     ],
     [
       "Kepolisian Negara",
@@ -85,12 +97,24 @@
       274
     ],
     [
+      "Kementerian Imigrasi dan Pemasyarakatan",
+      206
+    ],
+    [
+      "Badan Intelijen Negara",
+      202
+    ],
+    [
       "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
       173
     ],
     [
       "Kementerian Keuangan",
       158
+    ],
+    [
+      "Badan Pusat Statistik",
+      135
     ],
     [
       "Kementerian Hukum",
