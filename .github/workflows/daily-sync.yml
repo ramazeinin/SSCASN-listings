@@ -1,4 +1,4 @@
-name: SSCASN Daily Sync (wreq-python)
+name: SSCASN Daily Sync
 
 on:
   schedule:
@@ -13,54 +13,27 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.12'
 
-      - name: Install wreq-python
-        run: |
-          python -m pip install --upgrade pip
-          pip install wreq
+      - name: Install dependencies
+        run: pip install wreq
 
-      - name: Fetch API & build normalized data bundle
-        run: python sync_and_build.py
+      - name: Run daily SSCASN sync & ETL
+        run: python3 sync_and_build.py
 
-      - name: Commit updated data bundle (if changed)
+      - name: Commit & push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
-            echo "No data changes detected today."
+            echo "No data changes today."
           else
-            git commit -m "chore(data): daily SSCASN sync ($(date -u +'%Y-%m-%d'))"
+            git commit -m "chore(data): daily SSCASN sync $(date -u +'%Y-%m-%d')"
             git push
           fi
-
-      - name: Print debug_log.txt to Job Summary
-        if: always()
-        run: |
-          echo "### SSCASN Daily Sync Log" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          if [ -f debug_log.txt ]; then
-            cat debug_log.txt >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "debug_log.txt was not generated." >> "$GITHUB_STEP_SUMMARY"
-          fi
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload debug log artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sscasn-sync-log
-          retention-days: 7
-          path: debug_log.txt
-          if-no-files-found: warn
