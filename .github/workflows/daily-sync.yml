@@ -2,8 +2,10 @@ name: SSCASN Daily Sync (wreq-python)
 
 on:
   schedule:
-    - cron: '0 22 * * *' # Runs daily at 05:00 WIB (22:00 UTC)
-  workflow_dispatch:     # Still lets you run manually anytime
+    - cron: '17 22 * * *' # 05:17 WIB
+    - cron: '17 3 * * *'  # 10:17 WIB
+    - cron: '17 9 * * *'  # 16:17 WIB
+  workflow_dispatch:
 
 permissions:
   contents: write
