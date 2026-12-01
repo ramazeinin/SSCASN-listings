@@ -118,7 +118,7 @@
 
       <!-- Utility Controls (Always top-right) -->
       <div class="flex items-center gap-1.5 shrink-0 md:order-3">
-        <button id="btn-account" type="button" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-[#E4FF28] text-[#07141B] hover:bg-[#d4f016] flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-sm">
+        <button id="btn-account" type="button" class="hidden">
           <i data-lucide="crown" class="w-3.5 h-3.5 shrink-0"></i>
           <span id="btn-account-label">Masuk / Pro</span>
         </button>
@@ -195,7 +195,12 @@
         <!-- MODE 1: PROMPT CEPAT -->
         <div id="mode-prompt-panel" class="space-y-3">
           <div class="relative rounded-2xl border-2 border-slate-200 focus-within:border-slate-900 bg-slate-50/70 focus-within:bg-white transition-all p-2 sm:p-3">
-            <textarea id="prompt-input" rows="2" placeholder="Contoh: S1 Kebidanan di Kementerian Kesehatan, atau S1 Statistika Jawa Timur kecuali BGN..." class="w-full resize-none bg-transparent text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none px-1.5 py-1 leading-relaxed"></textarea>
+            <div class="relative">
+              <textarea id="prompt-input" rows="2" placeholder="Ketik jurusan &amp; provinsi impianmu... mis. S1 Informatika di Jawa Timur, atau S1 Akuntansi kecuali BGN" class="w-full resize-none bg-transparent text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none pl-1.5 pr-9 py-1 leading-relaxed"></textarea>
+              <button id="btn-clear-prompt" type="button" title="Bersihkan teks" aria-label="Bersihkan teks" class="hidden absolute right-1 top-1 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 mt-1">
               <div class="flex items-center gap-2 text-[11px] text-slate-500 px-1">
                 <i data-lucide="wand-2" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
@@ -373,6 +378,10 @@
             </div>
           </div>
           <div id="understood-chips" class="flex flex-wrap gap-1.5"></div>
+          <div id="unmatched-notice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <span id="unmatched-notice-text"></span>
+            <button id="btn-switch-manual-hint" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-200/70 text-amber-950 hover:bg-amber-300/80 transition-colors">Buka Pilih Manual</button>
+          </div>
         </div>
 
         <!-- Shared Collapsible Priority Weights Panel -->
@@ -423,6 +432,7 @@
           <label for="sort-select" class="text-xs font-semibold text-slate-500 shrink-0">Urutkan:</label>
           <select id="sort-select" class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-slate-400">
             <option value="personal_rank">Skor Kecocokan Personal</option>
+            <option value="least_comp">Saingan Paling Sedikit</option>
             <option value="quota_desc">Kuota Terbanyak</option>
             <option value="salary_desc">Gaji Tertinggi</option>
             <option value="inst_asc">Instansi (A–Z)</option>
@@ -481,7 +491,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-export-csv" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-[#E4FF28] text-[#07141B] hover:bg-[#d4f016] flex items-center gap-1.5 shadow-sm">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            Export CSV
+            Export CSV (Pro)
           </button>
           <button id="btn-copy-saved" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -513,7 +523,7 @@
                 <th class="py-3 px-4">Penempatan</th>
                 <th class="py-3 px-4 text-right">Kuota</th>
                 <th class="py-3 px-4">Kisaran Gaji</th>
-                <th class="py-3 px-4">Usia & STR</th>
+                <th class="py-3 px-4">Jurusan (Saingan)</th>
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
@@ -764,7 +774,7 @@
       SUPABASE_URL: "https://idpqefbrroubknbucmhw.supabase.co",
       SUPABASE_ANON_KEY: "PASTE_PUBLISHABLE_KEY_KAMU",
       LYNK_CHECKOUT_URL: "https://lynk.id/sukadata/dy7zoq7nqdke",
-      FREE_RESULT_LIMIT: 10,
+      FREE_RESULT_LIMIT: 5,
       FREE_SAVED_LIMIT: 2
     };
     const DATA_BASE_URL = CONFIG.DATA_BASE_URL;
@@ -820,7 +830,8 @@
         excludeInsts: [],     // [instIdx, ...]
         excludeRegions: [],   // [regIdx, ...]
         excludeJps: [],       // [jpIdx, ...]
-        excludeKeywords: []   // ["bkkbn", ...]
+        excludeKeywords: [],  // ["bkkbn", ...]
+        unmatchedTerms: []    // e.g. ["pgsd"] if not in current BKN snapshot
       },
       weights: {
         location: 4,
@@ -941,14 +952,14 @@
     }
 
     const COMMON_MAJORS = [
-      "teknik informatika", "sistem informasi", "ilmu komputer", "rekayasa perangkat lunak", "teknologi informasi",
+      "teknik informatika", "informatika", "sistem informasi", "ilmu komputer", "rekayasa perangkat lunak", "teknologi informasi",
       "akuntansi", "manajemen", "ilmu ekonomi", "ekonomi pembangunan", "ekonomi syariah",
       "ilmu hukum", "hukum", "administrasi publik", "administrasi negara", "administrasi bisnis", "ilmu administrasi",
       "ilmu komunikasi", "komunikasi", "psikologi", "statistika", "matematika", "sains data",
       "ilmu gizi", "gizi", "kesehatan masyarakat", "keperawatan", "kebidanan", "farmasi", "apoteker", "kedokteran", "dokter",
       "kehutanan", "pertanian", "agribisnis", "agroteknologi", "peternakan", "perikanan", "ilmu kelautan", "akuakultur",
       "teknik sipil", "teknik mesin", "teknik elektro", "teknik industri", "teknik lingkungan", "teknik kimia", "arsitektur", "perencanaan wilayah",
-      "hubungan internasional", "ilmu pemerintahan", "sosiologi", "kesejahteraan sosial", "pendidikan", "pgsd", "biologi", "kimia", "fisika", "geografi", "kearsipan", "perpustakaan", "desain komunikasi visual", "dkv"
+      "hubungan internasional", "ilmu pemerintahan", "sosiologi", "kesejahteraan sosial", "pendidikan bahasa inggris", "pendidikan bahasa indonesia", "pendidikan matematika", "pendidikan agama islam", "pendidikan guru sekolah dasar", "pgsd", "biologi", "kimia", "fisika", "geografi", "kearsipan", "perpustakaan", "desain komunikasi visual", "dkv"
     ];
 
     // Stemming + 2-tier serumpun families (Tier 1 = exact/naming variants; Tier 2 = sub-specializations & adjacent majors)
@@ -967,6 +978,10 @@
       },
       "teknik informatika": {
         tier1: ["teknik informatika", "informatika", "ilmu komputer"],
+        tier2: ["sistem informasi", "teknologi informasi", "rekayasa perangkat lunak", "sains data", "teknik komputer", "sistem komputer", "manajemen informatika"]
+      },
+      "informatika": {
+        tier1: ["informatika", "teknik informatika", "ilmu komputer"],
         tier2: ["sistem informasi", "teknologi informasi", "rekayasa perangkat lunak", "sains data", "teknik komputer", "sistem komputer", "manajemen informatika"]
       },
       "sistem informasi": {
@@ -1122,7 +1137,7 @@
         .replace(/d[\s\-]?iv|d[\s\-]?4/g, "d4")
         .replace(/d[\s\-]?iii|d[\s\-]?3/g, "d3")
         .replace(/d[\s\-]?ii|d[\s\-]?2/g, "d2")
-        .replace(/d[\s\-]?i\b|d[\s\-]?1/g, "d1")
+        .replace(/\bd-i\b|\bd\s+i\b|\bd[\s\-]?1\b/g, "d1")
         .replace(/akutansi/g, "akuntansi")
         .replace(/manajamen/g, "manajemen")
         .replace(/bukittingi/g, "bukittinggi")
@@ -1355,7 +1370,8 @@
         excludeInsts: [],
         excludeRegions: [],
         excludeJps: [],
-        excludeKeywords: []
+        excludeKeywords: [],
+        unmatchedTerms: []
       };
 
       let wLoc = 4, wSal = 4, wQuota = 4;
@@ -1375,8 +1391,8 @@
       const exJpSet = new Set();
       const exKwSet = new Set();
 
-      // Match exclusion phrases up to punctuation or conjunctions like "dan prioritas", "tapi", etc.
-      const exClauseRe = /\b(?:kecuali|selain|jangan|hindari|exclude|tanpa|bukan)\s+([^,.;\n]+)/g;
+      // Match natural Indonesian exclusion phrases and stop cleanly before positive prepositions ("di ", "untuk ", "gaji ", "kuota ")
+      const exClauseRe = /\b(?:tidak\s+mau|gak\s+mau|ga\s+mau|gamau|ogah|anti|kecuali|selain|jangan|hindari|exclude|tanpa|bukan)\s+([a-z0-9\s]+?)(?=\s+(?:di|untuk|buat|gaji|kuota|prioritas|penempatan)\b|[,.;\n]|$)/g;
       const cleanedPromptForPositive = norm.replace(exClauseRe, (fullMatch, clause) => {
         const c = clause.trim();
         // Skip "tanpa str" / "tanpa wajib str" (handled by dedicated STR toggle)
@@ -1480,6 +1496,9 @@
       p.excludeRegions = Array.from(exRegSet);
       p.excludeJps = Array.from(exJpSet);
       p.excludeKeywords = Array.from(exKwSet);
+      if (appData.pusatRegId >= 0 && exRegSet.has(appData.pusatRegId)) {
+        p.includePusat = false;
+      }
 
       if (/\bcpns\b/.test(posNorm)) {
         const idx = dicts.jp.findIndex((x) => x.toUpperCase() === "CPNS");
@@ -1564,17 +1583,36 @@
       }
       p.insts = Array.from(pickedInsts);
 
-      // 8. Detect Majors against real 1,348 BKN degrees
+      // 8. Detect Majors against ALL live BKN degrees (Pass 1: Curated families + Pass 2: Dynamic N-gram scan of dicts.maj)
       const levelMaskFilter = p.levels.reduce((acc, lv) => {
         const bit = { "SLTA": LVL.SLTA, "D-III": LVL.D3, "D-IV": LVL.D4, "S-1": LVL.S1, "Profesi": LVL.PROF, "S-2/S-3": LVL.S23 }[lv] || 0;
         return acc | bit;
       }, 0);
 
       const foundMajorLabels = new Set();
-      // Sort longest first so "teknik informatika" matches before "informatika", "ilmu hukum" before "hukum"
       const sortedMajors = [...COMMON_MAJORS].sort((a, b) => b.length - a.length);
-      let remainingText = norm;
+      // Start from posNorm (already stripped of exclusion clauses) and strip detected regions & instansi names
+      let remainingText = posNorm;
+      p.regions.forEach((rid) => {
+        const rn = normalizeFuzzy(dicts.reg[rid]);
+        if (rn) remainingText = remainingText.replace(new RegExp("\\b" + rn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+      });
+      for (const entry of REGION_ALIASES) {
+        for (const k of entry.keys) {
+          remainingText = remainingText.replace(new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+        }
+      }
+      p.insts.forEach((iid) => {
+        const iname = normalizeFuzzy(dicts.inst[iid]);
+        if (iname) remainingText = remainingText.replace(new RegExp("\\b" + iname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+      });
+      for (const entry of INSTANSI_ALIASES) {
+        for (const k of entry.keys) {
+          remainingText = remainingText.replace(new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+        }
+      }
 
+      // Pass 1: Curated common majors & synonym families
       for (const mTerm of sortedMajors) {
         const re = new RegExp("\\b" + mTerm + "\\b");
         if (re.test(remainingText)) {
@@ -1593,6 +1631,78 @@
             remainingText = remainingText.replace(re, " ");
           }
         }
+      }
+
+      // Pass 2: Dynamic N-gram fallback against ALL live BKN degrees (catches ANY degree like Aktuaria, Geodesi, Sastra Inggris, Pariwisata, etc.)
+      const STOPWORDS = new Set([
+        "saya", "aku", "gue", "lulusan", "jurusan", "prodi", "jenjang", "s1", "s2", "s3",
+        "d1", "d2", "d3", "d4", "diploma", "sarjana", "magister", "doktor", "profesi", "sma", "smk", "slta", "sederajat",
+        "di", "ke", "dari", "yang", "dan", "atau", "untuk", "buat", "dengan", "pada", "dalam", "ada", "bisa", "aja", "saja", "atas", "bawah",
+        "mau", "pengen", "ingin", "cari", "carikan", "tolong", "cek", "kerja", "daftar", "jadi", "penempatan", "lokasi", "provinsi", "daerah", "wilayah",
+        "instansi", "kementerian", "badan", "lembaga", "formasi", "jabatan", "cpns", "pppk", "guru", "teknis", "umum", "khusus",
+        "prioritas", "gaji", "penghasilan", "tinggi", "besar", "minimal", "min", "juta", "jt", "kuota", "banyak", "terbanyak", "peluang", "lolos",
+        "umur", "usia", "tahun", "thn", "tanpa", "wajib", "str", "ramah", "disabilitas", "difabel", "cumlaude", "terbaik", "saingan", "sedikit",
+        "fresh", "graduate", "ilmu", "teknik", "bidang", "terapan", "tidak", "gak", "bukan", "kecuali", "selain", "jangan", "hindari", "exclude"
+      ]);
+      const roleSet = new Set(ROLE_KEYWORDS);
+      const dynTokens = remainingText
+        .replace(/\b\d+\b/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !STOPWORDS.has(w) && !roleSet.has(w));
+
+      const usedTokIdx = new Set();
+      for (const nLen of [3, 2, 1]) {
+        for (let start = 0; start <= dynTokens.length - nLen; start++) {
+          let overlap = false;
+          for (let k = start; k < start + nLen; k++) {
+            if (usedTokIdx.has(k)) { overlap = true; break; }
+          }
+          if (overlap) continue;
+          const phrase = dynTokens.slice(start, start + nLen).join(" ");
+          if (foundMajorLabels.has(phrase)) continue;
+          const wordRe = new RegExp("\\b" + phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+          const hasAnyBknHit = appData.majNorm.some((m) => wordRe.test(m));
+          if (hasAnyBknHit) {
+            const exp = expandMajorGroup(phrase, levelMaskFilter);
+            const totalHits = exp.tier1Ids.length + exp.tier2Ids.length + exp.tier2AdjIds.length;
+            if (totalHits > 0) {
+              foundMajorLabels.add(phrase);
+              for (let k = start; k < start + nLen; k++) usedTokIdx.add(k);
+              const niceLabel = phrase.replace(/\b\w/g, (c) => c.toUpperCase());
+              p.majorGroups.push({
+                label: niceLabel,
+                ids: exp.tier1Ids,
+                tier1Ids: exp.tier1Ids,
+                tier2Ids: exp.tier2Ids,
+                tier2AdjIds: exp.tier2AdjIds
+              });
+            }
+          }
+        }
+      }
+
+      // Fix #4: For SLTA (SMA IPA/IPS / SMK ...) users who typed a sub-track (e.g. "SMA IPA"), ALSO include general SLTA/SMA SEDERAJAT formations!
+      if (p.levels.includes("SLTA") && p.majorGroups.length > 0) {
+        const generalSltaIds = [];
+        for (let i = 0; i < appData.majNorm.length; i++) {
+          const m = appData.majNorm[i];
+          if (/^(slta|sma)/.test(m) && (m.includes("sederajat") || m === "slta" || m === "slta umum" || m === "sma")) {
+            generalSltaIds.push(i);
+          }
+        }
+        if (generalSltaIds.length > 0) {
+          p.majorGroups[0].tier1Ids = Array.from(new Set([...p.majorGroups[0].tier1Ids, ...generalSltaIds]));
+          p.majorGroups[0].ids = p.majorGroups[0].tier1Ids;
+        }
+      }
+
+      // Fix #1: Track unmatched major terms when user typed a specific major word (e.g. "PGSD") that doesn't exist in BKN snapshot
+      const leftover = [];
+      for (let i = 0; i < dynTokens.length; i++) {
+        if (!usedTokIdx.has(i) && dynTokens[i] !== "pendidikan") leftover.push(dynTokens[i]);
+      }
+      if (p.majorGroups.length === 0 && leftover.length > 0 && p.insts.length === 0 && p.roleKeywords.length === 0) {
+        p.unmatchedTerms = [leftover.join(" ")];
       }
 
       // 9. Detect Role Keywords
@@ -1686,7 +1796,17 @@
         p.age !== null || p.minSalary > 0 || p.onlyDisability || p.onlyNoStr || p.roleKeywords.length > 0 || manualKwTokens.length > 0 ||
         excludeInstSet.size > 0 || excludeRegionSet.size > 0 || excludeJpSet.size > 0 || excludeKwList.length > 0;
 
-      // Helper to run scoring pass (strictRegion = true on pass 1; false fallback if 0 matches)
+      // Honest stop if user typed a major not present in current BKN data (avoid silent fallback to 2,735 random S-1 rows!)
+      if (p.unmatchedTerms.length > 0 && !hasMajors) {
+        state.rankedResults = [];
+        state.relaxedNote = "";
+        renderUnderstoodChips(true);
+        renderResultsSummary(true);
+        renderResultsGrid(true);
+        return;
+      }
+
+      // Helper to run scoring pass (strictMode = true on pass 1; false relaxes region/salary if 0 matches)
       function runPass(strictRegion) {
         const out = [];
         for (let i = 0; i < rows.length; i++) {
@@ -1717,6 +1837,10 @@
           if (jfFilter >= 0 && r[F.JF] !== jfFilter) continue;
           if (p.onlyNoStr && r[F.STR] === 1) continue;
           if (p.onlyDisability && r[F.DIS] === 0) continue;
+          if (strictRegion && p.minSalary > 0) {
+            const maxSalRow = r[F.SAL_MAX] || r[F.SAL_MIN] || 0;
+            if (maxSalRow < p.minSalary) continue;
+          }
 
           if (p.age !== null) {
             const uMin = r[F.U_MIN], uMax = r[F.U_MAX];
@@ -1900,10 +2024,12 @@
       let results = runPass(true);
       state.relaxedNote = "";
 
-      if (results.length === 0 && (hasRegions || p.roleKeywords.length > 0)) {
+      if (results.length === 0 && (hasRegions || p.roleKeywords.length > 0 || p.minSalary > 0)) {
         results = runPass(false);
         if (results.length > 0) {
-          state.relaxedNote = "Tidak ada kecocokan persis di wilayah tersebut — menampilkan alternatif terbaik dari wilayah lain.";
+          state.relaxedNote = p.minSalary > 0
+            ? "Belum ada formasi yang mencapai target gaji tersebut — menampilkan alternatif terbaik terdekat."
+            : "Tidak ada kecocokan persis di wilayah tersebut — menampilkan alternatif terbaik dari wilayah lain.";
         }
       }
 
@@ -1913,6 +2039,11 @@
         switch (state.sortBy) {
           case "personal_rank":
             return b.score - a.score || rb[F.JUMLAH] - ra[F.JUMLAH] || rb[F.SAL_MAX] - ra[F.SAL_MAX];
+          case "least_comp": {
+            const ma = ra[F.ELIG] === 1 ? 999 : (ra[F.MAJ].length || 999);
+            const mb = rb[F.ELIG] === 1 ? 999 : (rb[F.MAJ].length || 999);
+            return ma - mb || rb[F.JUMLAH] - ra[F.JUMLAH] || b.score - a.score;
+          }
           case "quota_desc":
             return rb[F.JUMLAH] - ra[F.JUMLAH] || b.score - a.score;
           case "salary_desc":
@@ -2020,6 +2151,17 @@
         </span>
       `).join("");
 
+      const unmBox = document.getElementById("unmatched-notice");
+      const unmTxt = document.getElementById("unmatched-notice-text");
+      if (unmBox && unmTxt) {
+        if (p.unmatchedTerms && p.unmatchedTerms.length > 0) {
+          unmTxt.textContent = 'Jurusan "' + p.unmatchedTerms.join(", ") + '" belum ditemukan di data BKN saat ini — coba cek daftar lengkap di Pilih Manual atau gunakan kata kunci lain.';
+          unmBox.classList.remove("hidden");
+        } else {
+          unmBox.classList.add("hidden");
+        }
+      }
+
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2103,7 +2245,11 @@
       const quota = r[F.JUMLAH];
       const salText = formatSalaryShort(r[F.SAL_MIN], r[F.SAL_MAX]);
       const hasSal = r[F.SAL_MIN] > 0 || r[F.SAL_MAX] > 0;
-      const ageText = (r[F.U_MIN] || r[F.U_MAX]) ? (r[F.U_MIN] + "–" + r[F.U_MAX] + " thn") : "–";
+      const majCount = r[F.ELIG] === 1 ? 0 : r[F.MAJ].length;
+      const majText = r[F.ELIG] === 1 ? "Linearitas" : (formatNum(majCount) + " jurusan");
+      const majTone = r[F.ELIG] === 1
+        ? "text-indigo-700"
+        : (majCount <= 3 ? "text-emerald-700" : (majCount <= 10 ? "text-slate-700" : "text-amber-700"));
 
       const isTop3 = hasAnyPreference && rankNum <= 3;
       const score = rankedItem.score;
@@ -2172,8 +2318,8 @@
             </div>
             <div class="text-right shrink-0 flex items-center gap-3">
               <div>
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Usia</span>
-                <span class="font-semibold text-slate-700">${escapeHtml(ageText)}</span>
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Kualifikasi</span>
+                <span class="font-bold ${majTone}">${escapeHtml(majText)}</span>
               </div>
               <div class="px-2.5 py-1 rounded-xl bg-slate-900 text-white text-center min-w-[58px]">
                 <span class="block text-sm font-extrabold leading-none">${formatNum(quota)}</span>
@@ -2341,14 +2487,33 @@
 
       const isProActive = state.isPro || state.demoPro;
       if (!isProActive) {
+        // Show crisp sneak-peek (first snippet readable + blurred rest) so users see real Pro value!
+        const peekJd = (jdText || "Melaksanakan tugas analisis, verifikasi, dan pengelolaan administrasi sesuai unit penempatan.").slice(0, 140);
+        const firstReq = reqList.length > 0 ? sanitizeReqText(reqList[0] && reqList[0].nama ? reqList[0].nama : String(reqList[0] || "")) : "";
+        const secondReq = reqList.length > 1 ? sanitizeReqText(reqList[1] && reqList[1].nama ? reqList[1].nama : String(reqList[1] || "")) : "Surat pernyataan dan dokumen kualifikasi khusus sesuai ketentuan instansi.";
+
+        const previewWrap = document.createElement("div");
+        previewWrap.className = "space-y-3";
+        previewWrap.innerHTML = `
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Cuplikan Uraian Tugas &amp; Persyaratan (${reqList.length} poin)</h4>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs text-slate-700">
+              <p>${escapeHtml(peekJd)}...</p>
+              ${firstReq ? `<p class="pt-2 border-t border-slate-200/70"><strong>1.</strong> ${escapeHtml(firstReq.slice(0, 120))}...</p>` : ""}
+              <p class="blur-[3.5px] select-none pointer-events-none opacity-80"><strong>2.</strong> ${escapeHtml(secondReq.slice(0, 130))}</p>
+            </div>
+          </div>
+        `;
+        body.appendChild(previewWrap);
+
         const lockBox = document.createElement("div");
         lockBox.className = "rounded-2xl border-2 border-[#E4FF28]/60 bg-slate-50 p-4 text-center space-y-2.5";
         lockBox.innerHTML = `
-          <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E4FF28] text-[#07141B]">FITUR PRO PASS</div>
-          <h4 class="text-sm font-extrabold text-slate-900">Buka Uraian Tugas &amp; ${reqList.length} Poin Persyaratan Lengkap</h4>
-          <p class="text-xs text-slate-500">Upgrade ke FormasiKu Pro Pass via Lynk.id untuk melihat syarat dokumen, uraian tugas lengkap, perbandingan tanpa batas, dan Export CSV.</p>
+          <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E4FF28] text-[#07141B]">FORMASIKU PRO PASS</div>
+          <h4 class="text-sm font-extrabold text-slate-900">Buka Uraian Tugas &amp; Semua ${reqList.length} Poin Persyaratan</h4>
+          <p class="text-xs text-slate-500">1x bayar untuk seluruh musim CASN 2026 • Aktif otomatis 30 detik pakai email checkout • Bantuan WA 0877-8028-3235.</p>
           <div class="flex flex-wrap justify-center gap-2 pt-1">
-            <a href="${escapeHtml(CONFIG.LYNK_CHECKOUT_URL)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#E4FF28] text-[#07141B] hover:bg-[#d4f016]">Beli di Lynk.id</a>
+            <a href="${escapeHtml(CONFIG.LYNK_CHECKOUT_URL)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#E4FF28] text-[#07141B] hover:bg-[#d4f016]">Beli Pro Pass di Lynk.id</a>
             <button type="button" id="btn-drawer-unlock-login" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Sudah Beli? Masuk</button>
           </div>
         `;
@@ -2495,8 +2660,8 @@
             </td>
             <td class="py-3 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatNum(r[F.JUMLAH])}</td>
             <td class="py-3 px-4 whitespace-nowrap text-xs font-semibold text-slate-800">${escapeHtml(formatSalaryShort(r[F.SAL_MIN], r[F.SAL_MAX]))}</td>
-            <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-600">
-              ${r[F.U_MIN]}–${r[F.U_MAX]} thn
+            <td class="py-3 px-4 whitespace-nowrap text-xs">
+              <span class="font-bold ${r[F.ELIG] === 1 ? "text-indigo-700" : (r[F.MAJ].length <= 3 ? "text-emerald-700" : (r[F.MAJ].length <= 10 ? "text-slate-700" : "text-amber-700"))}">${r[F.ELIG] === 1 ? "Linearitas" : (formatNum(r[F.MAJ].length) + " jurusan")}</span>
               ${r[F.STR] === 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">STR</span>' : ''}
             </td>
             <td class="py-3 px-4 text-right whitespace-nowrap">
@@ -2741,7 +2906,7 @@
       const rows = appData.searchIndex.rows;
       const d = appData.searchIndex.dicts;
       const csvEsc = (v) => '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
-      const lines = [["Jabatan", "Instansi", "Jalur", "Jenis Formasi", "Wilayah", "Unit Penempatan", "Kuota", "Gaji Min", "Gaji Max", "Usia Min", "Usia Max", "Wajib STR"].join(",")];
+      const lines = [["Jabatan", "Instansi", "Jalur", "Jenis Formasi", "Wilayah", "Unit Penempatan", "Kuota", "Jumlah Jurusan", "Gaji Min", "Gaji Max", "Usia Min", "Usia Max", "Wajib STR"].join(",")];
       Array.from(state.savedIds).forEach((id) => {
         const idx = appData.rowById.get(id);
         if (idx === undefined) return;
@@ -2749,7 +2914,7 @@
         lines.push([
           d.jab[r[F.JAB]], d.inst[r[F.INST]], d.jp[r[F.JP]], d.jf[r[F.JF]],
           r[F.REG].map((x) => d.reg[x]).join(" | "), d.lok[r[F.LOK]],
-          r[F.JUMLAH], r[F.SAL_MIN], r[F.SAL_MAX], r[F.U_MIN], r[F.U_MAX],
+          r[F.JUMLAH], r[F.ELIG] === 1 ? "Linearitas" : r[F.MAJ].length, r[F.SAL_MIN], r[F.SAL_MAX], r[F.U_MIN], r[F.U_MAX],
           r[F.STR] === 1 ? "Ya" : "Tidak"
         ].map(csvEsc).join(","));
       });
@@ -2843,10 +3008,25 @@
         computePersonalizedRankings(true);
       };
 
-      document.getElementById("btn-run-prompt").addEventListener("click", runPrompt);
+      const clearPromptBtn = document.getElementById("btn-clear-prompt");
+      const syncClearBtn = () => {
+        if (clearPromptBtn) clearPromptBtn.classList.toggle("hidden", !promptInput.value.trim());
+      };
+      promptInput.addEventListener("input", syncClearBtn);
+      if (clearPromptBtn) {
+        clearPromptBtn.addEventListener("click", () => {
+          promptInput.value = "";
+          syncClearBtn();
+          resetAll();
+          promptInput.focus();
+        });
+      }
+
+      document.getElementById("btn-run-prompt").addEventListener("click", () => { syncClearBtn(); runPrompt(); });
       promptInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
+          syncClearBtn();
           runPrompt();
         }
       });
@@ -2907,6 +3087,8 @@
       };
       document.getElementById("btn-mode-prompt").addEventListener("click", () => switchSearchMode("prompt"));
       document.getElementById("btn-mode-manual").addEventListener("click", () => switchSearchMode("manual"));
+      const hintManualBtn = document.getElementById("btn-switch-manual-hint");
+      if (hintManualBtn) hintManualBtn.addEventListener("click", () => switchSearchMode("manual"));
 
       // Tuning panel toggle (both buttons)
       const toggleTuning = () => document.getElementById("tuning-panel").classList.toggle("hidden");
@@ -3198,7 +3380,6 @@
       loadSavedIds();
       updateSavedBadge();
       wireEvents();
-      /* Friends & Family Full Unlocked Edition */
       if (window.lucide) lucide.createIcons();
 
       try {
@@ -3216,10 +3397,10 @@
         buildIndexes();
         document.getElementById("loading-banner").classList.add("hidden");
         document.getElementById("view-search").classList.remove("hidden");
-        const starterPrompt = "S1 Statistika penempatan Jawa Timur atau Jakarta";
-        document.getElementById("prompt-input").value = starterPrompt;
-        state.promptText = starterPrompt;
-        parsePromptIntoProfile(starterPrompt);
+        // Start with a clean empty prompt box so mobile users can immediately type their own major without backspacing!
+        document.getElementById("prompt-input").value = "";
+        state.promptText = "";
+        parsePromptIntoProfile("");
         computePersonalizedRankings(true);
       } catch (err) {
         const isFileProto = window.location.protocol === "file:";
