@@ -1,361 +1,361 @@
 {
-  "updated_at_utc": "2026-11-30T03:10:39.482911+00:00",
-  "updated_at_wib": "2026-11-30 10:10 WIB",
+  "updated_at_utc": "2026-11-30T23:34:01.350408+00:00",
+  "updated_at_wib": "2026-12-01 06:34 WIB",
   "is_initial_snapshot": false,
-  "previous_rows": 8060,
-  "current_rows": 8415,
-  "added_count": 355,
+  "previous_rows": 8415,
+  "current_rows": 22212,
+  "added_count": 13797,
   "removed_count": 0,
   "quota_changed_count": 0,
   "added_sample": [
     {
-      "id": "002a85ec-945a-4964-b6dc-6d72397e3605",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Lampung",
-      "jumlah": 1
-    },
-    {
-      "id": "038e385b-bfa5-4342-bfa2-8481a48e0920",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Widyaiswara Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana | UPT. Balai Diklat Kependudukan, dan KB Ambarawa",
-      "jumlah": 1
-    },
-    {
-      "id": "06722c99-6c19-48ad-b4f8-8e96d2a4812a",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
-      "jumlah": 15
-    },
-    {
-      "id": "06c587a1-f125-4c0c-8e57-aa58a8813aff",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
-      "jumlah": 24
-    },
-    {
-      "id": "06e31130-a846-4108-81bb-841a5e5c928d",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
-      "jumlah": 64
-    },
-    {
-      "id": "0777aba1-998e-4514-af8f-a8344e8f7198",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Pranata Komputer Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Selatan",
-      "jumlah": 1
-    },
-    {
-      "id": "0909b0e3-7fe8-46d8-8424-2c5a50a8e917",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
-      "jumlah": 6
-    },
-    {
-      "id": "09bd78ac-8e72-425c-b13e-6ac4fe556bf0",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Riau",
-      "jumlah": 1
-    },
-    {
-      "id": "09e56839-b395-478d-a60f-519c63a34a75",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
-      "jumlah": 1
-    },
-    {
-      "id": "0a41fc32-8def-473e-ac2b-d118b5d94f8b",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
-      "jumlah": 1
-    },
-    {
-      "id": "0a71c781-676f-498c-a2bb-f2e12c3e2e7d",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
-      "jumlah": 1
-    },
-    {
-      "id": "0b0d5804-616a-4c2e-aa51-ba6b0544921d",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
-      "jumlah": 7
-    },
-    {
-      "id": "0b15c35d-316b-469e-9b95-d10a0243a12e",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Bengkulu",
-      "jumlah": 1
-    },
-    {
-      "id": "0b996b2f-87d6-487f-afb0-21629a0e3ba2",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Gorontalo",
-      "jumlah": 1
-    },
-    {
-      "id": "0bda0438-59ac-46df-a0d2-558902b191b8",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tenggara",
-      "jumlah": 1
-    },
-    {
-      "id": "0c3b0d0b-5343-4c06-bbf9-87cd6806466c",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Widyaiswara Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Pusat Pengembangan Sumber Daya Manusia Kependudukan, Pembangunan Keluarga, dan Keluarga Berencana | UPT. Balai Diklat Kependudukan dan KB Bogor",
-      "jumlah": 1
-    },
-    {
-      "id": "0dbe2b77-4a5d-4506-a678-702c22c265bb",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kalimantan Timur",
-      "jumlah": 20
-    },
-    {
-      "id": "0dc13c54-7390-49bd-9080-23551d52a146",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
-      "jumlah": 2
-    },
-    {
-      "id": "1089f3f4-b914-4bbe-af35-b6a134809a22",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Arsiparis Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sumatera Utara | Sekretariat",
-      "jumlah": 1
-    },
-    {
-      "id": "12ccce68-11d7-4a6c-a899-883475c8ea01",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Tengah",
-      "jumlah": 2
-    },
-    {
-      "id": "1344e208-fc73-463f-96fb-408967c481f0",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "id": "00369b10-00ea-447e-bfa8-40992b929c57",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "PENGELOLA ADMINISTRASI INTELIJEN PADA BIRO UMUM",
       "jumlah": 4
     },
     {
-      "id": "13b622a2-ca8a-4493-b3d1-e270d6f4be8b",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Riau",
-      "jumlah": 1
-    },
-    {
-      "id": "13f8c24c-51d5-4ae9-b469-5d7a679b53cb",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Timur",
-      "jumlah": 17
-    },
-    {
-      "id": "175e8322-8984-4ccc-acc2-46faf032c92a",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua Barat",
+      "id": "005a54f8-f266-4142-8d24-fce213d81d26",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "PENELAAH TEKNIS INTELIJEN PADA DEPUTI BIDANG KONTRA INTELIJEN",
       "jumlah": 2
     },
     {
-      "id": "17669ccf-454b-4c78-8b1a-2bb1273a58f5",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Papua",
-      "jumlah": 4
-    },
-    {
-      "id": "178b0165-86a4-4c6d-97b0-804850c47e1f",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
+      "id": "009629df-71d9-4bac-bf95-c28399d6f81e",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN DALAM NEGERI | DIREKTORAT PERENCANAAN, PENGENDALIAN KEGIATAN DAN OPERASI",
       "jumlah": 1
     },
     {
-      "id": "199e0107-5afd-48ea-86ef-b76cc7554950",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Pranata Sumber Daya Manusia Aparatur Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur | Sekretariat",
+      "id": "00fd7292-37ac-43c7-bf25-398e843d635e",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG KONTRA INTELIJEN | DIREKTORAT KONTRA TERORISME | SUBDIREKTORAT KERJASAMA OPERASI INTELIJEN",
       "jumlah": 1
     },
     {
-      "id": "1c021c79-3a44-4fcb-869f-f2b63b665bb8",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Deputi Bidang Penggerakan dan Peran Serta Masyarakat | Direktorat Bina Institusi Masyarakat Pedesaan/Perkotaan",
+      "id": "02ec5275-31e0-42bb-ab74-c914c6ed1216",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGOLAH DATA INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG KOMUNIKASI DAN INFORMASI | DIREKTORAT DISEMINASI DAN PUBLIKASI | SUBDIREKTORAT PENYUNTINGAN",
       "jumlah": 1
     },
     {
-      "id": "1c2e66e1-457d-4bb9-b9a5-6ce1609759a3",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Deputi Bidang Penggerakan dan Peran Serta Masyarakat | Direktorat Bina Institusi Masyarakat Pedesaan/Perkotaan",
+      "id": "03814d13-19e0-4f5e-b7a0-cea355d9472c",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO PERENCANAAN DAN KEUANGAN | BAGIAN PELAKSANA ANGGARAN UMUM | SUBBAGIAN BELANJA BARANG DAN MODAL",
       "jumlah": 1
     },
     {
-      "id": "1edb0212-fb54-47b0-bcfa-b20aaab46321",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kepulauan Bangka Belitung",
+      "id": "0530526e-1355-4a9a-a743-94c515fdb733",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGOLAH DATA INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN LUAR NEGERI | DIREKTORAT AMERIKA DAN EROPA | SUBDIREKTORAT AMERIKA II",
       "jumlah": 1
     },
     {
-      "id": "1fbc5e5a-429e-4535-bc4b-188280c43e17",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tengah",
+      "id": "05ab3b8a-cab7-4c79-bf94-38246764a9ea",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Asisten Penata Kelola Intelijen Terampil",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG ANALISIS DAN PRODUKSI INTELIJEN | DIREKTORAT PERENCANAAN DAN PRODUKSI INTELIJEN | SUBDIREKTORAT PERENCANAAN PRODUKSI DAN ANGGARAN",
+      "jumlah": 1
+    },
+    {
+      "id": "07510757-00cf-4daf-a876-7b8d47d2954f",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Asisten Penata Kelola Intelijen Terampil",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO LOGISTIK",
+      "jumlah": 1
+    },
+    {
+      "id": "09693564-c413-4baf-91a2-e8be6aa9acb9",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT PENELITIAN DAN PENGEMBANGAN",
+      "jumlah": 1
+    },
+    {
+      "id": "0a3c55da-222b-4eb4-a2b0-b0b67daf4e35",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Penata Kelola Intelijen Ahli Pertama",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT PENDIDIKAN DAN PELATIHAN",
+      "jumlah": 1
+    },
+    {
+      "id": "0abc716d-05fa-4cbb-9813-d0f651370055",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN LUAR NEGERI | DIREKTORAT KERJASAMA INTERNASIONAL | SUBDIREKTORAT KERJA SAMA INTERNASIONAL KAWASAN AMERIKA DAN EROPA",
+      "jumlah": 1
+    },
+    {
+      "id": "0b934b14-eb9a-4117-9332-dc25dae5ffba",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT DETEKSI DINI | SUBDIREKTORAT MONITORING TRAFIK",
+      "jumlah": 1
+    },
+    {
+      "id": "0ce07d1f-c2d1-4a39-a1b8-819b829a42f7",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKOLAH TINGGI INTELIJEN NEGARA | BAGIAN ADMINISTRASI UMUM DAN KEPEGAWAIAN | SUBBAGIAN KEPEGAWAIAN, HUKUM DAN ORGANISASI TATA LAKSANA",
+      "jumlah": 2
+    },
+    {
+      "id": "151115ca-4d46-4c42-97d8-d740962c4c58",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT PENDIDIKAN DAN PELATIHAN | BIDANG PENDIDIKAN",
+      "jumlah": 1
+    },
+    {
+      "id": "15454826-e584-486e-ad9d-c22d242d8c23",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | INSPEKTORAT UTAMA | INSPEKTORAT PERSONEL",
+      "jumlah": 1
+    },
+    {
+      "id": "1639169b-232c-4489-a597-728e7f6558c4",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO HUKUM, ORGANISASI DAN TATA LAKSANA",
+      "jumlah": 2
+    },
+    {
+      "id": "166c5b32-4a4d-4344-8508-5bd977783c2d",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN PENGAMANAN APARATUR | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI",
+      "jumlah": 1
+    },
+    {
+      "id": "18391f10-935e-4747-80ec-685d2e3fd964",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKOLAH TINGGI INTELIJEN NEGARA | PUSAT PENELITIAN",
+      "jumlah": 1
+    },
+    {
+      "id": "19039caf-5f64-431f-a58b-653d31e192e0",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGOLAH DATA INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG ANALISIS DAN PRODUKSI INTELIJEN | DIREKTORAT ANALISIS EKONOMI | SUBDIREKTORAT INFRASTRUKTUR, PERINDUSTRIAN, PERDAGANGAN, KOPERASI, PERHUBUNGAN, PARIWISATA, DAN TELEKOMUNIKASI",
+      "jumlah": 1
+    },
+    {
+      "id": "19ba9202-bc69-4a9f-a293-6f6ce49a15aa",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO LOGISTIK | BAGIAN INVENTARISASI, DISTRIBUSI DAN PENGHAPUSAN | SUBBAGIAN DISTRIBUSI",
+      "jumlah": 1
+    },
+    {
+      "id": "1c7dbaea-ac60-4e30-ab61-1fa4625e59bf",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO UMUM | BAGIAN PENGAMANAN DAN PROTOKOL | SUBBAGIAN PENGAMANAN",
+      "jumlah": 1
+    },
+    {
+      "id": "1d06eabd-143d-4fa5-bed3-42daafd9e1ac",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN EKONOMI | DIREKTORAT ENERGI, SUMBER DAYA MINERAL DAN KEPENDUDUKAN | SUBDIREKTORAT ENERGI",
+      "jumlah": 1
+    },
+    {
+      "id": "1ede5c68-1806-49f5-904f-ca23f6b781b2",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Asisten Agen Intelijen Terampil",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN DALAM NEGERI | DIREKTORAT SUMATERA DAN KALIMANTAN | SUBDIREKTORAT SUMATERA WILAYAH II",
+      "jumlah": 1
+    },
+    {
+      "id": "1f319c5b-4206-4a99-850c-0eb7ea30b411",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO SUMBER DAYA MANUSIA | BAGIAN PENGOLAHAN DAN PELAPORAN DATA SUMBER DAYA MANUSIA | SUBBAGIAN PENGUMPULAN DAN PELAPORAN DATA SUMBER DAYA MANUSIA",
+      "jumlah": 1
+    },
+    {
+      "id": "1f75ebf2-8d4b-49d6-b1c3-94164a0c25c4",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKOLAH TINGGI INTELIJEN NEGARA | UNIT LABORATORIUM BIOMOLEKULER",
+      "jumlah": 1
+    },
+    {
+      "id": "208d5a57-07fd-47db-aca0-096c9431086f",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN EKONOMI | DIREKTORAT KEUANGAN DAN PERBANKAN | SUBDIREKTORAT INVESTASI DAN PASAR MODAL",
+      "jumlah": 1
+    },
+    {
+      "id": "2146cd17-529b-43ba-9aa0-741a66b3cd0b",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "PENELAAH TEKNIS INTELIJEN PADA DEPUTI BIDANG INTELIJEN EKONOMI",
+      "jumlah": 2
+    },
+    {
+      "id": "215adae3-bfb2-4c10-813c-ec6ef5f02046",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN PENGAMANAN APARATUR | DIREKTORAT APARATUR NEGARA | SUBDIREKTORAT PENGAMANAN PEJABAT ASN WILAYAH III",
+      "jumlah": 1
+    },
+    {
+      "id": "21db0d34-9d8c-4333-8759-1c2fe5d83ff2",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "PENGELOLA ADMINISTRASI INTELIJEN PADA DEPUTI BIDANG KOMUNIKASI DAN INFORMASI",
       "jumlah": 6
     },
     {
-      "id": "22a4f3b8-df55-4022-ab56-1adf73071ea8",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Arsiparis Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara | Sekretariat",
+      "id": "22467627-6ad7-46c3-8218-417ca1b28cdd",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGOLAH DATA INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT DETEKSI DINI | SUBDIREKTORAT ASET PENTING",
+      "jumlah": 2
+    },
+    {
+      "id": "2294333e-4bfa-42f6-aab0-046d9cbffdc5",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG ANALISIS DAN PRODUKSI INTELIJEN | DIREKTORAT ANALISIS LUAR NEGERI | SUBDIREKTORAT AMERIKA DAN EROPA",
       "jumlah": 1
     },
     {
-      "id": "248bc05e-4ca9-42d2-b01f-1e3746014e3a",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Jawa Timur",
-      "jumlah": 57
-    },
-    {
-      "id": "249935f1-816c-4972-8edb-667775a62e76",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Kalimantan Barat",
-      "jumlah": 46
-    },
-    {
-      "id": "25368128-2ade-4cea-bd1c-db71ea7041c8",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku",
+      "id": "23ab54d2-8db8-4b3b-9808-ffeae2b5ff0b",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Asisten Penata Kelola Intelijen Terampil",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO LOGISTIK | BAGIAN INVENTARISASI, DISTRIBUSI DAN PENGHAPUSAN | SUBBAGIAN INVENTARISASI",
       "jumlah": 1
     },
     {
-      "id": "26977551-18a0-44ca-9e0d-d86b371d2e46",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Pranata Sumber Daya Manusia Aparatur Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat | Sekretariat",
+      "id": "25d9d938-40d8-4ef8-a330-00d1f333b9f7",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO UMUM",
+      "jumlah": 2
+    },
+    {
+      "id": "27e470a0-b68e-49da-9a8d-567a9d26e9e2",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGOLAH DATA INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN DALAM NEGERI | DIREKTORAT SUMATERA DAN KALIMANTAN | SUBDIREKTORAT KALIMANTAN WILAYAH II",
       "jumlah": 1
     },
     {
-      "id": "26fa42ba-b71c-4a00-af77-ff21767d31c7",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat",
+      "id": "294c1c48-1b2f-4e6f-b5cf-9bdfa8b6f05e",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "PENELAAH TEKNIS INTELIJEN PADA DEPUTI BIDANG ANALISIS DAN PRODUKSI INTELIJEN",
+      "jumlah": 2
+    },
+    {
+      "id": "294f2072-ed37-44ab-9664-fea37c5801d5",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN TEKNOLOGI | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI | SUBDIREKTORAT PERENCANAAN ANGGARAN",
       "jumlah": 1
     },
     {
-      "id": "272a80e8-75bc-40fd-9321-5309bd04b91b",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Barat",
+      "id": "2d6a4c1e-c115-45cd-b458-4812326b272e",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO HUKUM, ORGANISASI DAN TATA LAKSANA",
+      "jumlah": 2
+    },
+    {
+      "id": "2daf91cb-fba4-44b8-97b9-798e30c3bf65",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKOLAH TINGGI INTELIJEN NEGARA | BAGIAN ADMINISTRASI UMUM DAN KEPEGAWAIAN | SUBBAGIAN TATA USAHA",
       "jumlah": 1
     },
     {
-      "id": "28317df5-2b1a-4f3b-8f22-77903992cda6",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
-      "jumlah": 10
+      "id": "2e709231-b3fd-499f-b19e-d870bdc2e0be",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO HUKUM, ORGANISASI DAN TATA LAKSANA",
+      "jumlah": 2
     },
     {
-      "id": "28744cfb-88e9-435d-b05e-386cfa9c4c81",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Arsiparis Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tenggara | Sekretariat",
+      "id": "30bb66ed-90b8-423b-a3c4-497e6655aa22",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT PENDIDIKAN DAN PELATIHAN | BIDANG PENDIDIKAN",
       "jumlah": 1
     },
     {
-      "id": "28a0249e-e517-4025-be28-94243257c965",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Banten",
+      "id": "32782375-a816-4aff-9b5e-35e04fc892e7",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Agen Intelijen Ahli Pertama",
+      "lokasi": "BADAN INTELIJEN NEGARA | BADAN INTELIJEN NEGARA DI DAERAH | BAGIAN OPERASIONAL",
       "jumlah": 1
     },
     {
-      "id": "2947f9e8-138f-4f91-abb5-aa6ab6a33769",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Nusa Tenggara Timur | Sekretariat",
+      "id": "3314ad7d-959e-4813-aeec-85b8b7401fde",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "Perawat Ahli Pertama",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT INTELIJEN MEDIK | BIDANG PENGEMBANGAN INTELIJEN MEDIK DAN PELAYANAN MEDIK",
+      "jumlah": 2
+    },
+    {
+      "id": "3557ea81-a395-43ce-8e39-89186eae88b9",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN PENGAMANAN APARATUR | DIREKTORAT APARATUR NEGARA | SUBDIREKTORAT PENGAMANAN PEJABAT ASN WILAYAH I",
       "jumlah": 1
     },
     {
-      "id": "29fe6e64-e0f3-4892-864b-3f114a040e34",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara",
-      "jumlah": 31
-    },
-    {
-      "id": "2b3c9d6d-4c8a-4e44-baeb-5235018f125f",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Gorontalo",
+      "id": "36143ef5-19ff-4836-968b-2dbdf1da6776",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN SIBER | DIREKTORAT PERENCANAAN PENGENDALIAN KEGIATAN DAN OPERASI | SUBDIREKTORAT ANALISIS DAN EVALUASI",
       "jumlah": 1
     },
     {
-      "id": "2ba11254-8551-41c0-a8ae-441a0a48bb3a",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Maluku Utara",
+      "id": "366d6a63-e622-428d-85cc-49406c657ea7",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | PUSAT PENDIDIKAN DAN PELATIHAN",
       "jumlah": 1
     },
     {
-      "id": "3411bee2-6876-4b12-ab9c-a48e0f66cb35",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Riau",
+      "id": "36d02600-cf56-4692-987d-cb8e09da051f",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENGELOLA ADMINISTRASI INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKOLAH TINGGI INTELIJEN NEGARA | BAGIAN ADMINISTRASI UMUM DAN KEPEGAWAIAN | SUBBAGIAN TATA USAHA",
       "jumlah": 1
     },
     {
-      "id": "347ede7d-d617-4527-a5b6-5b88ef3a56e2",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Utara",
+      "id": "38ecd59f-977b-47a0-a2ae-896974cd1ca5",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | DEPUTI BIDANG INTELIJEN LUAR NEGERI | DIREKTORAT ASIA DAN PASIFIK | SUBDIREKTORAT ASIA II",
       "jumlah": 1
     },
     {
-      "id": "34c3c5f7-81c7-4bef-8422-7668c59bb4b3",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Penyuluh Keluarga Berencana Ahli Pertama",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Tengah",
-      "jumlah": 7
-    },
-    {
-      "id": "366a3a7e-7ae7-488a-96ba-661bba15f173",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "PENATA KELOLA PEMERINTAHAN",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Sulawesi Barat",
+      "id": "395f83ac-2d3b-411c-8d09-d1a6f245eaf1",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO PERENCANAAN DAN KEUANGAN | BAGIAN PELAKSANA ANGGARAN OPERASI INTELIJEN | SUBBAGIAN EVALUASI DAN PELAPORAN",
       "jumlah": 1
     },
     {
-      "id": "370f1c6c-6cb0-424c-b00e-4b3e4b10ce05",
-      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "nama_jabatan": "Petugas Lapangan Keluarga Berencana Terampil",
-      "lokasi": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional | Perwakilan BKKBN Provinsi Aceh",
+      "id": "3a285462-215b-4c1d-9add-23b5db21a04e",
+      "instansi": "Badan Intelijen Negara",
+      "nama_jabatan": "PENELAAH TEKNIS INTELIJEN",
+      "lokasi": "BADAN INTELIJEN NEGARA | SEKRETARIAT UTAMA | BIRO PERENCANAAN DAN KEUANGAN | BAGIAN PELAKSANA ANGGARAN UMUM | SUBBAGIAN BELANJA PEGAWAI",
       "jumlah": 1
     }
   ],
